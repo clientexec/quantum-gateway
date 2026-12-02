@@ -311,7 +311,7 @@ class PluginQuantum extends GatewayPlugin
         foreach ($paramsArray as $paramName => $paramValue) {
             $xml .= "        <".$paramName;
             if ($paramValue != '') {
-                $xml .= ">".$paramValue."</".$paramName.">\n";
+                $xml .= ">".htmlspecialchars((string) $paramValue, ENT_XML1 | ENT_QUOTES, 'UTF-8')."</".$paramName.">\n";
             } else {
                 $xml .= "/>\n";
             }
